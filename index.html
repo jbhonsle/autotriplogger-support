@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTripLogger — Support</title>
+  <meta name="description" content="Support and help for AutoTripLogger, the automatic trip and mileage logger." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --bg: #0F172A;
+      --text-light: rgba(255,255,255,0.92);
+      --text-mut: rgba(255,255,255,0.62);
+      --fs-sm: 0.8125rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+
+    /* Animated background orbs */
+    .bg-orbs { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .orb { position: absolute; border-radius: 50%; }
+    .orb-1 {
+      width: 70vmax; height: 70vmax;
+      background: radial-gradient(circle, rgba(79,70,229,0.22) 0%, transparent 65%);
+      top: -25%; left: -15%; animation: orb1 22s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 55vmax; height: 55vmax;
+      background: radial-gradient(circle, rgba(6,182,212,0.16) 0%, transparent 65%);
+      bottom: -25%; right: -10%; animation: orb2 28s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 35vmax; height: 35vmax;
+      background: radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 65%);
+      top: 40%; left: 60%; animation: orb3 18s ease-in-out infinite alternate;
+    }
+    @keyframes orb1 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(6%,10%) scale(1.12); } }
+    @keyframes orb2 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-7%,-9%) scale(1.18); } }
+    @keyframes orb3 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-5%,8%) scale(1.08); } }
+    .grid-overlay {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Fade-in */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-1 { animation: fadeUp 0.65s 0.05s ease both; }
+    .fade-2 { animation: fadeUp 0.65s 0.18s ease both; }
+    .fade-3 { animation: fadeUp 0.65s 0.30s ease both; }
+    .fade-4 { animation: fadeUp 0.65s 0.42s ease both; }
+
+    /* Nav */
+    nav {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 0.6rem; }
+    .brand .logo { font-size: 1.5rem; }
+    .brand-name { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand-sub { font-size: 0.6rem; font-weight: 500; color: rgba(255,255,255,0.45); letter-spacing: 0.03em; line-height: 1; }
+    .nav-links { display: flex; gap: 0.25rem; }
+    .nav-link {
+      color: rgba(255,255,255,0.6); font-size: var(--fs-sm); font-weight: 500;
+      text-decoration: none; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-link:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.06); }
+
+    /* Layout */
+    .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero */
+    header.hero { text-align: center; padding: 4.5rem 1.5rem 2.5rem; position: relative; z-index: 1; }
+    .hero .logo-big { font-size: 4rem; display: inline-block; animation: bob 2.8s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin: 1rem 0 0.5rem; }
+    .hero p { color: var(--text-mut); font-size: 1.1rem; max-width: 520px; margin: 0 auto; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(79,70,229,0.15); border: 1px solid rgba(79,70,229,0.3);
+      color: #C7D2FE; font-size: var(--fs-sm); font-weight: 600;
+      padding: 0.35rem 0.85rem; border-radius: 9999px; margin-bottom: 0.5rem;
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(15,23,42,0.65);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 1.25rem; padding: 1.75rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+    .card + .card { margin-top: 1.25rem; }
+    .card h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.35rem; color: #fff; }
+    .card h3:first-of-type { margin-top: 0; }
+    .card p { color: var(--text-mut); margin-bottom: 0.5rem; }
+
+    /* Contact */
+    .contact-card { text-align: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--primary); color: #fff; text-decoration: none;
+      font-weight: 600; font-size: 1rem; padding: 0.85rem 1.75rem;
+      border-radius: 9999px; margin-top: 0.75rem;
+      transition: background 0.18s, transform 0.18s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    .email-note { color: var(--text-mut); font-size: var(--fs-sm); margin-top: 0.75rem; }
+
+    /* Footer */
+    footer {
+      position: relative; z-index: 1; text-align: center;
+      padding: 3rem 1.5rem 2.5rem; margin-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.45); font-size: var(--fs-sm);
+    }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; margin: 0 0.5rem; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <nav>
+    <div class="brand">
+      <span class="logo">🚗</span>
+      <div>
+        <div class="brand-name">AutoTripLogger</div>
+        <div class="brand-sub">powered by Avantik AI</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="nav-link" href="privacy.html">Privacy</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="logo-big fade-1">🚗</div>
+    <h1 class="fade-2">Support</h1>
+    <p class="fade-3">Help, answers, and how to reach us for AutoTripLogger — your automatic trip &amp; mileage logger.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card fade-3" id="faq">
+      <h2>Frequently asked questions</h2>
+
+      <h3>What is AutoTripLogger?</h3>
+      <p>AutoTripLogger automatically detects and records your drives in the background, so your mileage is logged without you having to start or stop anything manually.</p>
+
+      <h3>How does automatic tracking work?</h3>
+      <p>With your permission, the app uses background location to detect when a trip begins and ends. Tracking keeps working even when the app is closed. You can fine-tune accuracy and battery use in Settings.</p>
+
+      <h3>How do I start or stop tracking?</h3>
+      <p>Open the Home screen and use the tracking control at the top. You can stop tracking at any time, and your recorded trips remain saved.</p>
+
+      <h3>What's included in AutoTripLogger Pro?</h3>
+      <p>Pro unlocks unlimited trip logging, automatic detection, CSV export, and an ad-free experience. It's available as a monthly or annual subscription with a free trial to start.</p>
+
+      <h3>How do I manage or cancel my subscription?</h3>
+      <p>Subscriptions are billed through your Apple ID. To manage or cancel, open the iOS <strong>Settings app → tap your name → Subscriptions</strong>, or use <strong>Restore Purchases</strong> in the app's Settings if you've subscribed on another device.</p>
+
+      <h3>How do I export my trips?</h3>
+      <p>Use the <strong>Export</strong> button on the Home screen to save your trips as a CSV file you can open in any spreadsheet app.</p>
+
+      <h3>How is my location data used?</h3>
+      <p>Your trip data is used only to detect and record your drives. Cloud backup is optional and entirely under your control. See our <a href="privacy.html" style="color:#C7D2FE;">Privacy Policy</a> for full details.</p>
+    </section>
+
+    <section class="card contact-card fade-4" id="contact">
+      <h2>Still need help?</h2>
+      <p>We're happy to help with any question, bug report, or feedback.</p>
+      <a class="btn-primary" href="mailto:support@avantikai.com?subject=AutoTripLogger%20Support">✉️ Email Support</a>
+      <p class="email-note">support@avantikai.com · We typically reply within 1–2 business days.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a href="#faq">FAQ</a>·
+      <a href="#contact">Contact</a>·
+      <a href="privacy.html">Privacy Policy</a>·
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+    </div>
+    <p style="margin-top:0.75rem;">© 2026 Avantik AI · Automatic trip &amp; mileage logging</p>
+  </footer>
+</body>
+</html>
